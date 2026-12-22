@@ -22,6 +22,9 @@ To download the translation files for a plugin:
 
 ## Changelog
 
+= 1.0.2 - 2026-12-22 =
+* Fix: The theme "Update translation" screen checks translate.wordpress.org instead of the theme directory, so a theme that is translated there before it is listed, such as a new default theme before its WordPress release, can be updated
+
 = 1.0.1 - 2026-11-17 =
 * Fix: "Update translation" now works for Hello Dolly, which ships as a single file (#54)
 * Fix: The theme "Update translation" screen follows the user's profile language instead of the site language (#56)
