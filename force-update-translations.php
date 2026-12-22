@@ -204,12 +204,20 @@ class Force_Update_Translations {
 	 * @return string File path to get source.
 	 */
 	public function get_source_path( $project, $locale, $format = 'mo' ) {
-		$locale = GP_Locales::by_field( 'wp_locale', $locale );
+		// WordPress.org paths that the bundled locales.php, a copy of GlotPress's own, does not have
+		// or has under another slug (pt_PT_ao90).
+		$wporg_paths = array(
+			'ca_valencia'    => 'ca-val/default',
+			'de_CH_informal' => 'de-ch/informal',
+			'de_DE_formal'   => 'de/formal',
+			'nl_NL_formal'   => 'nl/formal',
+			'pt_PT_ao90'     => 'pt/ao90',
+		);
 
-		// Defaults to 'slug/default' if is a Root Locale, 'slug/variant' if is variant.
-		$locale_slug = $locale->slug;
-		if ( ! isset( $locale->root_slug ) ) {
-			$locale_slug .= '/default';
+		if ( isset( $wporg_paths[ $locale ] ) ) {
+			$locale_slug = $wporg_paths[ $locale ];
+		} else {
+			$locale_slug = GP_Locales::by_field( 'wp_locale', $locale )->slug . '/default';
 		}
 
 		$path = sprintf(
