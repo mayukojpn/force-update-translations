@@ -298,6 +298,11 @@ class Force_Update_Translations {
 				)
 			);
 		}
+
+		// OPcache can keep serving the previous .l10n.php. The function skips other file types and exists since WP 5.5.
+		if ( function_exists( 'wp_opcache_invalidate' ) ) {
+			wp_opcache_invalidate( $file, true );
+		}
 	}
 
 	/**
