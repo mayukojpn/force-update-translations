@@ -61,25 +61,28 @@ class Theme_Force_Update_Translations extends Force_Update_Translations {
 			$themes[ $parent_theme->get_stylesheet() ] = $parent_theme;
 		}
 
-		// Get installed themes update transient.
-		$installed_themes = get_site_transient( 'update_themes' );
-
 		$projects = array();
 
 		foreach ( $themes as $stylesheet => $theme ) {
 
-			// Check if theme is on wordpress.org by checking if the stylesheet (from Theme wp.org info) exists in 'response' or 'no_update'.
-			if ( isset( $installed_themes->response[ $theme->get_stylesheet() ] ) || isset( $installed_themes->no_update[ $theme->get_stylesheet() ] ) ) {
-
-				$projects[ $stylesheet ] = array(
-					'type'        => 'theme',
-					'sub_project' => array(
-						'slug' => $theme->get( 'TextDomain' ),
-						'name' => $theme->get( 'Name' ),
-					),
-				);
-
+			// Ask GlotPress, not the theme directory: a theme can be translated there before it is listed
+			// (e.g. a new default theme before its WordPress release). Only a 404 hides the theme;
+			// on a network error the button stays and the download reports the problem.
+			$response = wp_remote_head(
+				$this->get_source_path( 'wp-themes/' . $theme->get( 'TextDomain' ), get_user_locale() ),
+				array( 'redirection' => 5 )
+			);
+			if ( 404 === wp_remote_retrieve_response_code( $response ) ) {
+				continue;
 			}
+
+			$projects[ $stylesheet ] = array(
+				'type'        => 'theme',
+				'sub_project' => array(
+					'slug' => $theme->get( 'TextDomain' ),
+					'name' => $theme->get( 'Name' ),
+				),
+			);
 		}
 
 		// Check if form was submitted.
