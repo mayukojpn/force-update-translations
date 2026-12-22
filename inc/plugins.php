@@ -178,10 +178,9 @@ class Plugin_Force_Update_Translations extends Force_Update_Translations {
 			return;
 		}
 
-		// Additional security: verify the plugin file actually exists and is in the plugins directory.
-		$plugin_path = WP_PLUGIN_DIR . '/' . $plugin_file;
-		$real_path   = realpath( $plugin_path );
-		if ( false === $real_path || 0 !== strpos( $real_path, WP_PLUGIN_DIR ) ) {
+		// Additional security: verify the file is an installed plugin.
+		// Not compared by real path, which is outside WP_PLUGIN_DIR for a symlinked plugin.
+		if ( is_wp_error( validate_plugin( $plugin_file ) ) ) {
 			$this->admin_notices['error'][] = array(
 				'status'  => 'error',
 				'content' => sprintf(
