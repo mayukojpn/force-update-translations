@@ -22,6 +22,14 @@ To download the translation files for a plugin:
 
 ## Changelog
 
+= 1.0.3 - 2026-12-23 =
+* Security: Both "Update translation" screens check the `update_languages` capability, as WordPress does for its own "Update Translations" button. The theme screen checked only `edit_theme_options`, so on multisite the administrator of a single site could replace a theme's translation files for the whole network, and `DISALLOW_FILE_MODS` did not stop it ([GHSA-632r-mwq4-2vmc](https://github.com/mayukojpn/force-update-translations/security/advisories/GHSA-632r-mwq4-2vmc))
+* Fix: Translations download again for formal and other variant locales, such as `de_DE_formal`, `nl_NL_formal` and `pt_PT_ao90` (#61)
+* Fix: OPcache no longer keeps serving the previous `.l10n.php` file after an update (#63)
+* Fix: "Update translation" works for plugins installed through a symbolic link (#65)
+* Update: The bundled GlotPress locales file is now an unmodified copy of GlotPress 4.1.0 (#70)
+* Credits: The security issue, #61, #63 and #65 were all reported and fixed by @ekamran
+
 = 1.0.2 - 2026-12-22 =
 * Fix: The theme "Update translation" screen checks translate.wordpress.org instead of the theme directory, so a theme that is translated there before it is listed, such as a new default theme before its WordPress release, can be updated
 

@@ -4,7 +4,7 @@ Tags: translation
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ To download the translation files for a plugin:
 To read the changelog for the latest the plugin release, please navigate to the <a href="https://github.com/mayukojpn/force-update-translations#changelog">GitHub</a>.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+* Security fix: on multisite, the administrator of a single site could replace a theme's translation files for the whole network. Update recommended.
 
 = 1.0.0 =
 * JavaScript translations (JSON) and WordPress 6.5+ `.l10n.php` files are now generated. Plugin translations come from Stable with a Development fallback.
