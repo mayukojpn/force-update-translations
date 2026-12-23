@@ -148,7 +148,7 @@ class Plugin_Force_Update_Translations extends Force_Update_Translations {
 		}
 
 		// Check user permission.
-		if ( ! current_user_can( 'update_plugins' ) ) {
+		if ( ! current_user_can( 'update_languages' ) ) {
 			$this->admin_notices['error'][] = array(
 				'status'  => 'error',
 				'content' => esc_html__( 'You do not have permission to update translation files.', 'force-update-translations' ),

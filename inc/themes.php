@@ -33,7 +33,7 @@ class Theme_Force_Update_Translations extends Force_Update_Translations {
 		$theme_page = add_theme_page(
 			esc_html__( 'Update translation', 'force-update-translations' ),
 			esc_html__( 'Update translation', 'force-update-translations' ),
-			'edit_theme_options',
+			'update_languages',
 			'force_translate',
 			array( $this, 'get_theme_translations' )
 		);
@@ -94,7 +94,7 @@ class Theme_Force_Update_Translations extends Force_Update_Translations {
 			}
 
 			// Check user permission.
-			if ( ! current_user_can( 'edit_theme_options' ) ) {
+			if ( ! current_user_can( 'update_languages' ) ) {
 				wp_die( esc_html__( 'You do not have permission to update translation files.', 'force-update-translations' ) );
 			}
 
