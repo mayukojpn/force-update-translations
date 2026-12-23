@@ -34,7 +34,7 @@ To download the translation files for a plugin:
 
 == Screenshots ==
 
-1. "Update translation" link and Stable / Development source selector on the Plugins screen.
+1. "Update translation" link in your plugins list. Use the arrow next to it to choose Stable or Development.
 2. "Update translation" screen under Appearance for updating active theme translations.
 
 == Changelog ==
