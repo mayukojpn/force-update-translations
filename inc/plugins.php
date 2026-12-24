@@ -38,8 +38,8 @@ class Plugin_Force_Update_Translations extends Force_Update_Translations {
 			$on_wporg = true;
 		}
 
-		// Add action if plugin is on wordpress.org and if user Locale isn't 'en_US'.
-		if ( ! $on_wporg || get_user_locale() === 'en_US' ) {
+		// Add action if plugin is on wordpress.org, if user Locale isn't 'en_US' and if the user may update translations.
+		if ( ! $on_wporg || get_user_locale() === 'en_US' || ! current_user_can( 'update_languages' ) ) {
 			return $actions;
 		}
 
